@@ -47,6 +47,17 @@
   --tabbar-h: 64px;
 }
 
+/* iOS draws its own blur band under the status bar in home-screen web apps, about 30px deeper than
+   the safe area it reports (WebKit bug 301994). Nothing on the page can cover it, so on iOS, opened
+   from the home screen, every screen starts below it and titles stay sharp. */
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    :root {
+      --safe-top: calc(env(safe-area-inset-top, 0px) + 28px);
+    }
+  }
+}
+
 @theme inline {
   --color-primary: var(--ap-primary);
   --color-primary-pressed: var(--ap-primary-pressed);
