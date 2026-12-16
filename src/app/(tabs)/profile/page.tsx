@@ -15,8 +15,7 @@ import { BRAND } from "@/content/brand";
 export default function ProfilePage() {
   const { state, dispatch } = useApp();
   const p = state.profile;
-  // Open on arrival: tapping My Profile is how a reviewer finds the other moments, so the list shows at once.
-  const [demo, setDemo] = useState(true);
+  const [demo, setDemo] = useState(false);
   const rows: [string, string, ProfileCheck?][] = [
     ["Personal info", "Completed"],
     ["Documents", p.verified ? "Verified" : "To do · needed for real money", p.verified ? undefined : "verified"],

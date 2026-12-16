@@ -1075,7 +1075,7 @@
         "Every tab screen"
       ],
       "page": "organisms-tabbar--docs",
-      "doc": "The broker app's wine tab bar, now with a third tab."
+      "doc": "The broker app's wine tab bar, now with a third tab.\nMy Profile is a stand-in in this prototype: tapping it opens the list of moments over the screen you are on,\nso a reviewer can jump to any state from anywhere without leaving it."
     },
     "TradeNotes": {
       "level": "organisms",
