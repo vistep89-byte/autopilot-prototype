@@ -1,18 +1,21 @@
+import { createHmac, timingSafeEqual } from "node:crypto";
+
 /** The cookie that says this browser has the password. It holds a signature, never the password itself. */
 export const PASS_COOKIE = "autopilot-pass";
 
 /**
- * HMAC of the password, keyed on PROTOTYPE_SECRET when the deployment sets one, so the cookie can't be
- * worked out from the public code and a guessed password alone.
+ * HMAC of a value, keyed only on the server's own settings (PROTOTYPE_SECRET, else the server's password),
+ * never on what was typed, so the cookie can't be worked out from the public code and a guess.
  */
-export async function passToken(password: string) {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(process.env.PROTOTYPE_SECRET || `autopilot:${password}`),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(password));
-  return Array.from(new Uint8Array(mac), (b) => b.toString(16).padStart(2, "0")).join("");
+export function sign(value: string) {
+  const key = process.env.PROTOTYPE_SECRET || `autopilot:${process.env.PROTOTYPE_PASSWORD ?? ""}`;
+  return createHmac("sha256", key).update(value).digest();
+}
+
+/** The cookie value for the server's password. */
+export const passToken = (password: string) => sign(password).toString("hex");
+
+/** Constant-time: does this cookie, or this typed password, match? */
+export function matches(given: Buffer, expected: Buffer) {
+  return given.length === expected.length && timingSafeEqual(given, expected);
 }

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { PASS_COOKIE, passToken } from "@/lib/pass";
+import { PASS_COOKIE, matches, passToken, sign } from "@/lib/pass";
 
 /**
  * The password page in front of the prototype (see proxy.ts). Plain HTML, outside the app:
@@ -44,8 +44,8 @@ export async function POST(request: NextRequest) {
   const password = process.env.PROTOTYPE_PASSWORD;
   if (!password) return NextResponse.redirect(new URL(next, request.url), 303);
   // Compare signatures, not the words, so the time it takes says nothing about the password.
-  const token = await passToken(password);
-  if ((await passToken(String(form.get("password") ?? "").trim())) !== token) return html(page(next, true), 401);
+  if (!matches(sign(String(form.get("password") ?? "").trim()), sign(password))) return html(page(next, true), 401);
+  const token = passToken(password);
   const target = new URL(next, request.url);
   const res = NextResponse.redirect(target.origin === request.nextUrl.origin ? target : new URL("/", request.url), 303);
   res.cookies.set(PASS_COOKIE, token, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 });
