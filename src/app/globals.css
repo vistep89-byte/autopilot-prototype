@@ -44,6 +44,8 @@
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Under the last action of a screen or sheet that nothing follows: clear of the home indicator, never less than 16px. */
+  --bar-bottom: max(var(--safe-bottom), 16px);
   --tabbar-h: 64px;
 }
 

@@ -64,15 +64,24 @@ function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
 /**
  * On a phone the status bar belongs to iOS, so a sheet's dimmed backdrop can't reach it and it stays white.
  * While a sheet is open, the page's theme-color takes the colour the backdrop gives white, so the bar dims too.
+ * Opened from the home screen, iOS ignores theme-color and paints its fade under the status bar (WebKit bug
+ * 301994) from the page's own background instead, so there the page's background takes that colour as well.
+ * Nothing shows that background but the fade: the screen covers it everywhere else.
  */
 export function useStatusBarTint(on: boolean, color: string) {
   useEffect(() => {
     if (!on) return;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (!meta) return;
-    const before = meta.content;
-    meta.content = color;
-    return () => { meta.content = before; };
+    const before = meta?.content;
+    if (meta) meta.content = color;
+    const home = window.matchMedia("(display-mode: standalone)").matches;
+    const grounds = home ? [document.documentElement, document.body] : [];
+    const was = grounds.map((g) => g.style.backgroundColor);
+    grounds.forEach((g) => { g.style.backgroundColor = color; });
+    return () => {
+      if (meta && before !== undefined) meta.content = before;
+      grounds.forEach((g, i) => { g.style.backgroundColor = was[i]; });
+    };
   }, [on, color]);
 }
 

@@ -1,4 +1,5 @@
 "use client";
+import { ScreenFooter } from "@/ui/templates/FlowScreen";
 import { Text } from "@/ui/atoms/Text";
 
 import { useRouter } from "next/navigation";
@@ -53,9 +54,9 @@ export function AutopilotIntro() {
         <Text variant="micro" tone="muted" leading="snug" className="mt-6 pb-4 text-center">{copy.riskShort}</Text>
       </div>
 
-      <div className="sticky bottom-0 mt-auto bg-gradient-to-t from-surface from-70% to-transparent px-5 pb-4 pt-6">
+      <ScreenFooter sticky fade over="tabs" className="mt-auto">
         <Button arrow onClick={() => router.push("/setup")}>{t.cta}</Button>
-      </div>
+      </ScreenFooter>
     </div>
   );
 }

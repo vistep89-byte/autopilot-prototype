@@ -2,8 +2,10 @@
 import { Text } from "@/ui/atoms/Text";
 import { Button } from "@/ui/atoms/Button";
 
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { DIMMED_WHITE, useContentBelow, useStatusBarTint } from "@/ui/templates/edges";
+import { ScreenFooter } from "@/ui/templates/FlowScreen";
+import { useSwipeToClose } from "./useSwipeToClose";
 
 /** iOS-style bottom sheet. Rendered inside the device frame (it's the containing block). */
 export function Sheet({
@@ -26,18 +28,26 @@ export function Sheet({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
-  const [scroller, below] = useContentBelow<HTMLDivElement>();
+  const [scrollerRef, below] = useContentBelow<HTMLDivElement>();
+  const panel = useRef<HTMLDivElement | null>(null);
+  const shade = useRef<HTMLButtonElement>(null);
+  const scroller = useCallback((el: HTMLDivElement | null) => { panel.current = el; scrollerRef(el); }, [scrollerRef]);
   useStatusBarTint(open, DIMMED_WHITE);
+  // As on iOS: drag the grabber, or the sheet itself from the top of its scroll, down to close it.
+  useSwipeToClose(open, panel, shade, onClose);
 
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end" role="dialog" aria-modal="true" aria-label={title}>
-      <button aria-label="Close" className="absolute inset-0 bg-black/40 animate-[fade-in_200ms_ease-out]" onClick={onClose} />
-      <div ref={scroller} className={`relative max-h-[88%] overflow-y-auto rounded-t-sheet bg-surface px-5 pt-2 ${footer ? "pb-0" : "pb-[calc(20px+var(--safe-bottom))]"} animate-[sheet-in_320ms_cubic-bezier(.32,.72,0,1)]`}>
-        <div className="mx-auto mb-3 h-[5px] w-9 rounded-full bg-[#d6d6d6]" />
-        {title && <Text as="h2" variant="body-lg" tone="strong" weight="semibold" className="mb-4 text-center">{title}</Text>}
+      <button ref={shade} aria-label="Close" className="absolute inset-0 bg-black/40 animate-[fade-in_200ms_ease-out]" onClick={onClose} />
+      <div ref={scroller} className={`relative max-h-[88%] overflow-y-auto overscroll-contain rounded-t-sheet bg-surface px-5 pt-2 ${footer ? "pb-0" : "pb-[var(--bar-bottom)]"} animate-[sheet-in_320ms_cubic-bezier(.32,.72,0,1)]`}>
+        {/* The grabber, with the title: a strip the finger can take hold of to pull the sheet down. */}
+        <div data-sheet-handle className="-mx-5 -mt-2 cursor-grab touch-none px-5 pt-2">
+          <div className="mx-auto mb-3 h-[5px] w-9 rounded-full bg-[#d6d6d6]" />
+          {title && <Text as="h2" variant="body-lg" tone="strong" weight="semibold" className="pb-4 text-center">{title}</Text>}
+        </div>
         {children}
-        {footer && <div className={`sticky -bottom-[calc(20px+var(--safe-bottom))] -mx-5 mt-5 bg-surface px-5 pb-[calc(20px+var(--safe-bottom))] pt-3 ${below ? "shadow-[0_-1px_0_var(--ap-hairline)]" : ""}`}>{footer}</div>}
+        {footer && <ScreenFooter sticky edge={below} className="-mx-5 mt-5">{footer}</ScreenFooter>}
       </div>
     </div>
   );

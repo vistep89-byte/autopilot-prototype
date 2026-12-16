@@ -1,5 +1,6 @@
 "use client";
 
+import { ScreenFooter } from "@/ui/templates/FlowScreen";
 import { useState } from "react";
 import { copy } from "@/content/copy";
 import { ACCOUNT_TYPES, symbolOf } from "@/domain/instruments";
@@ -232,10 +233,12 @@ export function AutopilotPage({
       </div>
       {body}
       {!stopped && (
-        <div className="sticky bottom-0 z-10 grid grid-cols-2 gap-2.5 border-t border-hairline bg-surface/95 px-5 pb-[calc(12px+var(--safe-bottom,0px))] pt-3 backdrop-blur">
-          {pauseBtn}
-          {rulesBtn}
-        </div>
+        <ScreenFooter sticky over="tabs" edge>
+          <div className="grid grid-cols-2 gap-2.5">
+            {pauseBtn}
+            {rulesBtn}
+          </div>
+        </ScreenFooter>
       )}
 
       <WhySheet

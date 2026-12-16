@@ -36,8 +36,33 @@ export function FlowScreen({
   );
 }
 
-/** The bar at the bottom of a flow or page sheet: the main action, clear of the home indicator.
- *  A hairline on top only while content runs on under it (`edge`), as iOS draws toolbars. */
-export function ScreenFooter({ children, edge }: { children: ReactNode; edge?: boolean }) {
-  return <footer className={`shrink-0 border-t bg-surface px-5 pb-[max(var(--safe-bottom),16px)] pt-3 ${edge ? "border-hairline" : "border-transparent"}`}>{children}</footer>;
+/**
+ * ScreenFooter — every bar of actions at the bottom of a screen or sheet, so the space around them is the same everywhere.
+ * 12 px above the actions. Under them: 12 px when the tab bar follows (it keeps clear of the home indicator itself),
+ * or --bar-bottom (the home indicator's inset, at least 16 px) when nothing does.
+ *
+ * over    "home" (flows, sheets) or "tabs" (a tab screen's own actions, just above the tab bar).
+ * edge    a hairline on top while content runs on under it, as iOS draws toolbars.
+ * fade    instead of a hairline, the content fades out under it (the intro pages).
+ * sticky  pinned to the bottom of its scroller, rather than the last row of a flex column.
+ */
+export function ScreenFooter({
+  children,
+  edge,
+  over = "home",
+  fade,
+  sticky,
+  className = "",
+}: {
+  children: ReactNode;
+  edge?: boolean;
+  over?: "home" | "tabs";
+  fade?: boolean;
+  sticky?: boolean;
+  className?: string;
+}) {
+  const place = sticky ? "sticky bottom-0 z-10" : "shrink-0";
+  const ground = fade ? "bg-gradient-to-t from-surface from-70% to-transparent pt-6" : `border-t bg-surface pt-3 ${edge ? "border-hairline" : "border-transparent"}`;
+  const under = over === "tabs" ? "pb-3" : "pb-[var(--bar-bottom)]";
+  return <footer className={`${place} ${ground} ${under} px-5 ${className}`}>{children}</footer>;
 }

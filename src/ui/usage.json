@@ -1004,6 +1004,7 @@
       "file": "src/ui/organisms/Sheet.tsx",
       "builtFrom": [
         "Button",
+        "ScreenFooter",
         "SheetActions",
         "Text"
       ],
@@ -1191,14 +1192,18 @@
       "file": "src/ui/templates/FlowScreen.tsx",
       "builtFrom": [],
       "usedBy": [
+        "Sheet",
         "FlowScreen",
         "PageSheet"
       ],
       "screens": [
+        "Autopilot intro",
+        "Autopilot page",
+        "My Profile",
         "Setup"
       ],
       "page": "templates-flowscreen--docs",
-      "doc": "The bar at the bottom of a flow or page sheet: the main action, clear of the home indicator.\n A hairline on top only while content runs on under it (`edge`), as iOS draws toolbars."
+      "doc": "ScreenFooter — every bar of actions at the bottom of a screen or sheet, so the space around them is the same everywhere.\n12 px above the actions. Under them: 12 px when the tab bar follows (it keeps clear of the home indicator itself),\nor --bar-bottom (the home indicator's inset, at least 16 px) when nothing does.\n\nover    \"home\" (flows, sheets) or \"tabs\" (a tab screen's own actions, just above the tab bar).\nedge    a hairline on top while content runs on under it, as iOS draws toolbars.\nfade    instead of a hairline, the content fades out under it (the intro pages).\nsticky  pinned to the bottom of its scroller, rather than the last row of a flex column."
     },
     "TabScreen": {
       "level": "templates",
@@ -1230,7 +1235,8 @@
       "IntroDemo",
       "IntroVideo",
       "Sheet",
-      "SheetActions"
+      "SheetActions",
+      "ScreenFooter"
     ],
     "Autopilot list": [
       "AutopilotAvatar",
@@ -1304,7 +1310,8 @@
       "StatusPill",
       "TradeNotes",
       "WeekSheet",
-      "WhySheet"
+      "WhySheet",
+      "ScreenFooter"
     ],
     "Control center": [
       "AutopilotAvatar",
@@ -1339,7 +1346,8 @@
       "TextRow",
       "NavBar",
       "Sheet",
-      "SheetActions"
+      "SheetActions",
+      "ScreenFooter"
     ],
     "Notifications": [
       "Text"

@@ -1,4 +1,5 @@
 "use client";
+import { ScreenFooter } from "@/ui/templates/FlowScreen";
 import { Text } from "@/ui/atoms/Text";
 
 import { useState } from "react";
@@ -44,14 +45,14 @@ export function IntroLanding({ openVideo = false }: { openVideo?: boolean }) {
         })}
       </ul>
 
-      <div className="sticky bottom-0 mt-auto bg-gradient-to-t from-surface from-80% to-transparent pb-3 pt-5">
+      <ScreenFooter sticky fade over="tabs" className="-mx-5 mt-auto">
         <Button onClick={() => router.push("/setup")}>{t.cta}</Button>
         {/* What this opens is not decided yet (a video, a page): for now it does nothing. The walk-through draft is on the canvas. */}
         <Button variant="outline" className="mt-2.5">
           {l.watch}
         </Button>
         <Text variant="micro" tone="muted" leading="snug" className="mt-4 text-center">{copy.riskShort}</Text>
-      </div>
+      </ScreenFooter>
 
       <IntroVideo open={video} onClose={() => setVideo(false)} />
     </div>
