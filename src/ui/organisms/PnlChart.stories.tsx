@@ -18,5 +18,5 @@ export const Playground = meta.story({});
 export const WithStop = meta.story({ name: "With the stop level in view", args: { points: VALUES.map((v, i) => ({ t: START + i * DAY, v: v - 30 })), stopAt: -60 } });
 export const Example = meta.story({
   name: "Before the first trade",
-  args: { points: [0, 36, 16, 60, 32, -24, -10, 44, 24, 68, 40, 52].map((v, i) => ({ t: START + i * DAY, v })), stopAt: -200, example: "Example. Yours starts with its first trade." },
+  args: { points: [0, 36, 16, 60, 32, -24, -10, 44, 24, 68, 40, 52].map((v, i) => ({ t: START + i * DAY, v })), example: "Example. Yours starts with its first trade." },
 });

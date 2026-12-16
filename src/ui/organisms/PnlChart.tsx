@@ -47,15 +47,14 @@ export function PnlChart({
   const ref = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const W = 390;
-  const pad = { t: 22, b: example ? 8 : 30 }; // an example has no dates underneath
+  const pad = { t: 22, b: 30 }; // an example keeps the dates' band too, so it is exactly the size the real chart will be
   const plotL = 0;
   const plotR = W; // the line runs edge to edge, like the start
 
   const vs = points.map((p) => p.v);
   // The scale follows the line: it spans what the line reaches (and €0), and only levels inside
   // that span get a label, so there's never a "+€60" the line doesn't come near.
-  // An example has no scale of its own, so it is fitted to show the real stop.
-  const dMin = Math.min(0, ...vs, example && stopAt !== undefined ? stopAt : 0);
+  const dMin = Math.min(0, ...vs);
   const dMax = Math.max(0, ...vs);
   const range = dMax - dMin || 10;
   const lo = dMin - range * 0.06;
@@ -75,8 +74,9 @@ export function PnlChart({
   const y0 = y(0);
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
   const area = `${line}L${x(t1).toFixed(1)},${y0}L${x(t0).toFixed(1)},${y0}Z`;
-  const showStop = stopAt !== undefined && stopAt >= lo;
-  const noteY = showStop ? (y(Math.min(...vs)) + y(stopAt!)) / 2 : pad.t + 15;
+  // An example is only a shape: no stop line, no scale. Its note sits in the middle of the plot.
+  const showStop = !example && stopAt !== undefined && stopAt >= lo;
+  const noteY = (pad.t + height - pad.b) / 2;
 
   const span = t1 - t0;
   const times = timeTicks(t0, t1, (t) => x(t) > plotL + 22 && x(t) < plotR - 22);
@@ -103,7 +103,7 @@ export function PnlChart({
       viewBox={`0 0 ${W} ${height}`}
       className="h-auto w-full touch-pan-y select-none"
       role="img"
-      aria-label={example ? `${example}${showStop ? ` It stops at ${eur(stopAt!)}.` : ""}` : `Result chart: ${last ? eur(last.v) : "€0"} at the end of the period.`}
+      aria-label={example ? example : `Result chart: ${last ? eur(last.v) : "€0"} at the end of the period.`}
       onPointerDown={move}
       onPointerMove={(e) => (e.buttons || e.pointerType === "mouse" ? move(e) : undefined)}
       onPointerUp={leave}
@@ -148,8 +148,8 @@ export function PnlChart({
 
       {example && (
         <g>
-          {/* In the empty band between the line and the stop, where it covers nothing. */}
-          <rect x={W / 2 - example.length * 3.5 - 12} y={noteY - 13} width={example.length * 7 + 24} height={26} rx={13} fill="#fff" fillOpacity=".92" />
+          {/* On a white label, like the axis values on a real chart, right over the middle of the line. */}
+          <rect x={W / 2 - example.length * 3.15 - 12} y={noteY - 13} width={example.length * 6.3 + 24} height={26} rx={6} fill="#fff" fillOpacity=".94" />
           <text x={W / 2} y={noteY + 4.5} textAnchor="middle" fontSize="13" fill="var(--ap-text-muted)">{example}</text>
         </g>
       )}

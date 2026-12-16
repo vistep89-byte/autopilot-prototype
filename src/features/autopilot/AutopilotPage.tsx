@@ -160,11 +160,11 @@ export function AutopilotPage({
   );
 
   const traded = closed.length > 0 || open.length > 0;
-  // Before its first trade: a grey example line, so the page shows what will grow here. Only its stop is real.
+  // Before its first trade: a grey example line at the real chart's size, so the page shows what will grow here.
   const chart = traded ? (
     <PnlChart points={series} stopAt={-(m.budget - m.floor)} onScrub={setScrub} axis="left" height={220} />
   ) : (
-    <PnlChart points={exampleLine(m.budget - m.floor)} stopAt={-(m.budget - m.floor)} axis="left" height={220} example="Example. Yours starts with its first trade." />
+    <PnlChart points={exampleLine(m.budget - m.floor)} axis="left" height={220} example="Example. Yours starts with its first trade." />
   );
   const periodRow = traded && <PeriodPicker value={period} options={periods} onChange={setPeriod} />;
 
