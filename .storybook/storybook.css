@@ -1,0 +1,49 @@
+/* Stories sit on the app's surface, not on the desktop backdrop the prototype draws around the phone. */
+body.sb-show-main {
+  background: var(--ap-surface) !important;
+}
+
+/* Component pages (DocsPage.tsx): facts read from the code, then the rules. */
+.ds-facts { margin: 24px 0; padding: 16px 20px; border-radius: 12px; background: #f6f6f6; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #1c1c1e; }
+.ds-facts dl { display: grid; grid-template-columns: 112px 1fr; gap: 10px 16px; margin: 0; }
+.ds-facts dt { color: #6e6e73; }
+.ds-facts dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ds-facts code { font-size: 12px; background: #fff; padding: 1px 6px; border-radius: 6px; }
+.ds-facts .ds-source { margin: 12px 0 0; font-size: 12px; color: #8e8e93; }
+.ds-chip { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; font-size: 13px; color: #1c1c1e; text-decoration: none; }
+.ds-chip-link { color: #0a64d8; }
+.ds-chip-link:hover { box-shadow: inset 0 0 0 1px #0a64d8; }
+.ds-chip-screen { background: #fbe9ee; box-shadow: none; color: #8a0f34; }
+.ds-none { color: #8e8e93; }
+.ds-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 28px; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
+.ds-rules > div { padding: 14px 18px; border-radius: 12px; border-top: 3px solid; background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; }
+.ds-rules .ds-do { border-top-color: #1f8a4c; }
+.ds-rules .ds-dont { border-top-color: #c8102e; }
+.ds-rules h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.ds-rules .ds-do h4 { color: #1f8a4c; }
+.ds-rules .ds-dont h4 { color: #c8102e; }
+.ds-rules ul { margin: 0; padding-left: 18px; }
+.ds-rules li + li { margin-top: 4px; }
+
+/* Read me and Screens pages */
+.ds-cover { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 28px; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
+.ds-cover > div { padding: 14px 16px; border-radius: 12px; background: #f6f6f6; display: flex; flex-direction: column; gap: 4px; color: #6e6e73; }
+.ds-cover b { font-size: 30px; font-weight: 300; letter-spacing: -.02em; color: #1c1c1e; }
+.ds-cover code { font-size: 12px; }
+.ds-screens { font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
+.ds-screens section { padding: 16px 0; border-top: 1px solid #e5e5ea; }
+.ds-screens h3 { margin: 0 0 10px; font-size: 17px; font-weight: 600; color: #1c1c1e; }
+.ds-screens h3 span { font-weight: 400; font-size: 13px; color: #8e8e93; margin-left: 6px; }
+.ds-screens dl { margin: 0; display: grid; gap: 8px; }
+.ds-screens dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+.ds-screens dt { color: #6e6e73; font-size: 13px; padding-top: 2px; }
+.ds-screens dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ds-screens .ds-source { margin-top: 12px; color: #8e8e93; font-size: 12px; }
+.ds-levels { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #1c1c1e; }
+.ds-levels th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #6e6e73; font-weight: 500; padding: 0 12px 8px 0; border-bottom: 1px solid #d1d1d6; }
+.ds-levels td { vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid #e5e5ea; }
+.ds-levels code { font-size: 12px; background: #f6f6f6; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+/* A part's doc comment, read from the code: the summary, then its option list as aligned there. */
+.ds-summary { margin: 8px 0 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #1c1c1e; }
+.ds-summary p { margin: 0 0 12px; max-width: 760px; }
+.ds-summary pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: #fbfbfd; box-shadow: inset 0 0 0 1px #e5e5ea; font: 12.5px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: #3a3a3c; white-space: pre-wrap; }

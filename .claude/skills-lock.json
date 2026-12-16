@@ -1,0 +1,135 @@
+{
+  "lockfileVersion": 1,
+  "installedAt": "2026-12-14",
+  "note": "Project-scoped skills, vendored and pinned. Each was read before install: markdown only, no executables, MIT-licensed.",
+  "sources": {
+    "emilkowalski/skills": {
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "license": "MIT"
+    },
+    "wondelai/skills": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "license": "MIT"
+    },
+    "vercel-labs/agent-skills": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "MIT"
+    }
+  },
+  "skills": [
+    {
+      "name": "mobile-native",
+      "source": "emilkowalski/skills",
+      "path": "skills/mobile-native",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "why": "PWA must feel installed on iPhone: safe areas, 100dvh, status bar, tap highlight, input zoom."
+    },
+    {
+      "name": "apple-design",
+      "source": "emilkowalski/skills",
+      "path": "skills/apple-design",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "why": "Springs, sheets, interruptible motion so the prototype reads as native iOS, not a website."
+    },
+    {
+      "name": "gestures",
+      "source": "emilkowalski/skills",
+      "path": "skills/gestures",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "why": "Bottom sheets and hold-to-confirm for the hand-over-control and trade-confirmation moments."
+    },
+    {
+      "name": "emil-design-eng",
+      "source": "emilkowalski/skills",
+      "path": "skills/emil-design-eng",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "why": "Interaction polish: press states, popover origin, transition decisions."
+    },
+    {
+      "name": "animate",
+      "source": "emilkowalski/skills",
+      "path": "skills/animate",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "why": "Core motion skill; mobile-native defers to its timing tokens."
+    },
+    {
+      "name": "animation-performance",
+      "source": "emilkowalski/skills",
+      "path": "skills/animation-performance",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "why": "Dependency of apple-design and gestures (linked by relative path)."
+    },
+    {
+      "name": "choreograph",
+      "source": "emilkowalski/skills",
+      "path": "skills/choreograph",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "why": "Dependency of emil-design-eng (linked by relative path)."
+    },
+    {
+      "name": "pick-ui-library",
+      "source": "emilkowalski/skills",
+      "path": "skills/pick-ui-library",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "why": "Dependency of gestures (linked by relative path)."
+    },
+    {
+      "name": "ios-hig-design",
+      "source": "wondelai/skills",
+      "path": "ios-hig-design",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "why": "Apple HIG conventions: tab bar, navigation stacks, sheets, accessibility, Dynamic Type."
+    },
+    {
+      "name": "lean-ux",
+      "source": "wondelai/skills",
+      "path": "lean-ux",
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "why": "Frame the concept as testable hypotheses with outcome metrics for the case doc."
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "why": "Final UI audit checklist before shipping the preview."
+    }
+  ],
+  "considered_not_installed": [
+    {
+      "name": "impeccable",
+      "source": "pbakaus/impeccable",
+      "why": "Ships executables (CLI launcher, Rust engine, browser-injected JS) and 5 subagents; coverage already provided by frontend-design + Emil skills + design-critique."
+    },
+    {
+      "name": "software-design-philosophy",
+      "source": "wondelai/skills",
+      "why": "Low marginal value for a 3-day prototype; engineering skills already available."
+    },
+    {
+      "name": "shadcn",
+      "source": "ui.shadcn.com",
+      "why": "Already available as vercel:shadcn."
+    },
+    {
+      "name": "react-best-practices",
+      "source": "vercel-labs/agent-skills",
+      "why": "Already available as vercel:react-best-practices."
+    },
+    {
+      "name": "wrangler",
+      "source": "cloudflare/skills",
+      "why": "Hosting on Vercel, not Cloudflare."
+    },
+    {
+      "name": "reui / astryx",
+      "source": "reui.io / meta/astryx",
+      "why": "Not needed; Astryx is beta and would replace the base system."
+    },
+    {
+      "name": "write-swift / react-native-skills / animate-expo",
+      "source": "emilkowalski/skills, vercel-labs/agent-skills",
+      "why": "Deliverable is a PWA, not a native iOS or React Native app."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* ── the broker's app tokens, sampled from the live app (brand/README.md) ── */
+:root {
+  --ap-primary: #d9003b;
+  --ap-primary-pressed: #b80032;
+  --ap-primary-disabled: #f1a6bb;
+  --ap-primary-track: #dab2c0;
+  --ap-primary-tint: #fdecf1;
+  --ap-surface: #ffffff;
+  --ap-surface-muted: #ececec;
+  --ap-surface-sunken: #f6f6f6;
+  /* Pressed state of grey controls. */
+  --ap-surface-pressed: #dedede;
+  /* Round icon buttons (the − and + of an amount, the microphone): one tone darker than other grey
+     controls so they stand out on white and on a sunken panel alike. */
+  --ap-surface-control: #dcdcdc;
+  --ap-surface-control-pressed: #cdcdcd;
+  --ap-text: #313131;
+  --ap-text-strong: #2b2b2b;
+  /* The live app uses #7a7a7a (4.3:1). Darkened to pass WCAG AA for small text: 5.3:1 on white. */
+  --ap-text-muted: #6b6b6b;
+  --ap-border: #bdbdbd;
+  --ap-hairline: #e4e4e4;
+  /* Live app #0078fc (4.1:1); AA version, 5.2:1. */
+  --ap-link: #0068dc;
+  --ap-control-checked: #4a4a4a;
+  /* Used for text (gains, "Yes"), so the AA shade: 5.0:1. */
+  --ap-success: #1a7f45;
+  --ap-success-tint: #eaf7ef;
+  --ap-success-deep: #14532d;
+  /* The iOS "live" dot on a running Autopilot. Never used for text. */
+  --ap-live-dot: #34c759;
+  --ap-loss: #d9003b;
+  /* AA on white and on its tint: 5.4:1 and 5.0:1. */
+  --ap-warning: #9a5c00;
+  --ap-warning-tint: #fff5e6;
+  --ap-tabbar: #490618;
+  /* Behind an iOS page sheet: the dimmed screen and the edge of the page under it. */
+  --ap-sheet-backdrop: #0b0b0b;
+  --ap-sheet-edge: #8a8a8a;
+  --ap-tabbar-ink: #f7e9dc;
+  --ap-brand-green: oklch(0.86 0.2231 151.17);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tabbar-h: 64px;
+}
+
+@theme inline {
+  --color-primary: var(--ap-primary);
+  --color-primary-pressed: var(--ap-primary-pressed);
+  --color-primary-disabled: var(--ap-primary-disabled);
+  --color-primary-track: var(--ap-primary-track);
+  --color-primary-tint: var(--ap-primary-tint);
+  --color-surface: var(--ap-surface);
+  --color-surface-muted: var(--ap-surface-muted);
+  --color-surface-sunken: var(--ap-surface-sunken);
+  --color-surface-pressed: var(--ap-surface-pressed);
+  --color-surface-control: var(--ap-surface-control);
+  --color-surface-control-pressed: var(--ap-surface-control-pressed);
+  --color-ink: var(--ap-text);
+  --color-ink-strong: var(--ap-text-strong);
+  --color-ink-muted: var(--ap-text-muted);
+  --color-line: var(--ap-border);
+  --color-hairline: var(--ap-hairline);
+  --color-link: var(--ap-link);
+  --color-checked: var(--ap-control-checked);
+  --color-gain: var(--ap-success);
+  --color-gain-tint: var(--ap-success-tint);
+  --color-gain-deep: var(--ap-success-deep);
+  --color-live-dot: var(--ap-live-dot);
+  --color-loss: var(--ap-loss);
+  --color-warn: var(--ap-warning);
+  --color-warn-tint: var(--ap-warning-tint);
+  --color-tabbar: var(--ap-tabbar);
+  --color-sheet-backdrop: var(--ap-sheet-backdrop);
+  --color-sheet-edge: var(--ap-sheet-edge);
+  --color-tabbar-ink: var(--ap-tabbar-ink);
+  --color-brand-green: var(--ap-brand-green);
+
+  /* Three radii. Cards and panels; tiles and fields inside them; pills (rounded-full). */
+  --radius-card: 16px;
+  --radius-tile: 12px;
+  /* Top corners of every sheet, as on iOS 26; the screen peeking out behind a page sheet sits just inside it. */
+  --radius-sheet: 24px;
+  --radius-sheet-edge: 20px;
+
+  /* Type scale: nine sizes, the iOS text styles the broker's app is built on, plus one headline for the first visit. Nothing else in the app. */
+  --text-micro: 11px; /* legal lines, badges, tab labels */
+  --text-micro--line-height: 14px;
+  --text-caption: 13px; /* secondary lines, labels, overlines */
+  --text-caption--line-height: 18px;
+  --text-body: 15px; /* running text */
+  --text-body--line-height: 21px;
+  --text-body-lg: 17px; /* list titles, buttons, values */
+  --text-body-lg--line-height: 24px;
+  --text-headline: 20px; /* nav title, sheet titles, what Autopilot says */
+  --text-headline--line-height: 26px;
+  --text-figure: 24px; /* the second figure beside the display number (a return %) (light) */
+  --text-figure--line-height: 40px;
+  --text-title: 28px; /* screen titles (light) */
+  --text-title--line-height: 34px;
+  --text-hero: 32px; /* the one marketing headline: Autopilot's first visit (light) */
+  --text-hero--line-height: 38px;
+  --text-display: 34px; /* the one big number per screen (light) */
+  --text-display--line-height: 40px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ap-surface);
+  color: var(--ap-text);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+/* Desktop: show the app inside a phone so reviewers see it at the real size. */
+@media (min-width: 640px) {
+  body {
+    background: radial-gradient(120% 80% at 50% 0%, #5a0a20 0%, #3e0514 55%, #2a030d 100%);
+  }
+}
+
+/* The Autopilot speaking: same SF Pro as the rest of the broker's app, set apart by layout (avatar, bubble), not by a new font. */
+.voice {
+  letter-spacing: -0.01em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* The lock screen draws its own light status bar over the wallpaper. */
+[data-device]:has([data-lock]) [data-statusbar] {
+  display: none !important;
+}
+
+/* A page sheet (Your own rules) pushes the app back onto black: the status bar sits on that black, in white. */
+[data-device]:has([data-page-sheet]) [data-statusbar] {
+  background: var(--ap-sheet-backdrop);
+  color: #fff; /* ds-allow: the status bar over the page-sheet backdrop, as iOS draws it */
+}
+
+/* Inline text buttons keep their look but get a 44-pt hit area (Apple HIG, WCAG 2.5.8). */
+button.text-link,
+a.text-link {
+  position: relative;
+}
+button.text-link::after,
+a.text-link::after {
+  content: "";
+  position: absolute;
+  inset: -11px -6px;
+}
+
+/* No word left alone on the last line: the browser balances the breaks of every paragraph. */
+@layer base {
+  p, li, dt, dd, label, blockquote, figcaption, span, a, button { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+}

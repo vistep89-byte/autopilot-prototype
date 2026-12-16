@@ -1,0 +1,24 @@
+# Screenshots of the live app: research material, kept locally. The private/ ones hold personal data: never commit.
+brand/screenshots/
+
+# deps & build
+node_modules/
+.next/
+out/
+dist/
+storybook-static/
+public/storybook/
+*.tsbuildinfo
+next-env.d.ts
+
+# env & local
+.env*
+!.env.example
+.vercel
+.DS_Store
+*.log
+
+# from create-next-app
+/coverage
+*.pem
+.pnp.*

@@ -1,0 +1,40 @@
+{
+  "name": "autopilot-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "next typegen && tsc --noEmit && eslint && node scripts/check-ds.mjs && node scripts/ds-usage.mjs --check && vitest run && next build && storybook build -o storybook-static --quiet",
+    "check:ds": "node scripts/check-ds.mjs --list",
+    "ds:usage": "node scripts/ds-usage.mjs",
+    "build:deploy": "rm -rf public/storybook && storybook build -o storybook-static --quiet && cp -R storybook-static public/storybook && next build"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/nextjs-vite": "^11.0.5",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "storybook": "^11.0.5",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vite": "^8.4.3",
+    "vitest": "5.1.2"
+  }
+}

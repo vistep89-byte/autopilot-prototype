@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Coverage, Levels } from "../.storybook/ScreenMap";
+
+<Meta title="Read me" />
+
+# Autopilot design system
+
+Every screen of the prototype is put together from the parts in this book, the way a Figma file is put together from main components. A screen picks a part and its variant. It never draws its own box, button, heading or text style. Change a part here and every screen that uses it changes.
+
+<Coverage />
+
+## How it's built: Atomic Design
+
+<Levels />
+
+Every component page shows what the part is **built from**, which parts are **built from it**, and the **screens** it appears on. Those lists are read from the imports by `scripts/ds-usage.mjs`, so they can't drift from the code. **Screens** shows the same map the other way round: each screen and its parts.
+
+## How it stays that way
+
+`npm run check` runs `scripts/check-ds.mjs` on every screen and every molecule, organism and template. It fails the build if one brings back:
+
+- a type size, weight, line height, tracking or tabular figures of its own (only atoms set type, through `Text`)
+- a hand-made panel, pill button, text link, section header or message
+- a radius, hex colour or pixel font size outside the tokens
+
+A line with a real reason to differ says so in place (`ds-allow: why`); `npm run check:ds` lists them. Today there are six such lines, plus one whole file: iOS's own lock screen, which is Apple's design, not ours. The same check confirms `src/ui/usage.json` matches the code.
+
+## Rules every part keeps
+
+- One accent: The broker's app crimson. Gains are green, losses and danger crimson, warnings amber. Colour never carries meaning alone.
+- SF Pro only. Autopilot's voice is set apart by layout and a touch tighter setting, not by a second typeface.
+- Every amount is after fees and in the account currency, with a true minus sign.
+- Touch targets are at least 44 pt. Every control has a label for VoiceOver.
+- Copy lives in `src/content`, not in components.
+
+Run it: `npm run storybook`. The prototype: `npm run dev`.
