@@ -90,7 +90,7 @@
 - `type AppState = { profile, wallet: number, autopilots: Autopilot[], seenAutopilotTab: boolean, draft: Mandate | null }`
 - Actions: `markTabSeen`, `saveDraft(m)`, `engage(m)` (creates an Autopilot, subtracts the budget from the wallet when Live, adds an 'engaged' feed item, clears the draft), `loadPreset(name: PresetName)`.
 - `PresetName = 'fresh'` in M1 (M2 adds 'three-weeks' and 'multi').
-- Hooks: `useApp(): { state, dispatch }`. Persistence key `tm-autopilot:v1`.
+- Hooks: `useApp(): { state, dispatch }`. Persistence key `ap-autopilot:v1`.
 
 - [ ] Tests:
   - `engage` with Live budget 1000 → wallet 1450, 1 autopilot running, feed[0].kind === 'engaged'

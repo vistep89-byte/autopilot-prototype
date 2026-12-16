@@ -27,7 +27,7 @@
 | 9 | *"How would you know it works?"* | North star: clients still using it 90 days after starting, with no limit ever broken. Guardrails: complaints and Autopilot-caused margin calls at zero. A usability test with 7 clients is planned, with tasks and success criteria | [07 §5–7](07-business-and-risk.md#5--how-wed-know-it-works) |
 | 10 | *"Why code and not Figma?"* | So the design can be used, not just looked at. Every number on screen comes from one model that is tested, every part is in Storybook, and engineers start from working components. If the team works in Figma, the parts can be mirrored into a library | [README](../README.md), Storybook |
 
-**And the honest one: "How much of this did AI make?"** Built with Claude Code over two days. The decisions, the research questions, the review of every screen and the calls on what to cut were mine; Claude wrote most of the code and drafts, and checked them. That's the way of working I'd bring to the team.
+**And the honest one: "How much of this did AI make?"** Built with Claude Code in about two and a half days. The decisions, the research questions, the review of every screen and the calls on what to cut were mine; Claude wrote most of the code and drafts, and checked them. That's the way of working I'd bring to the team.
 
 ## Alternatives considered, and why not
 

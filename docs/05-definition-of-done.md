@@ -227,7 +227,7 @@ The Autopilot works while the app is closed, and a request expires in 60 seconds
 | ➖ | VoiceOver pass on the key moments: request, Why card, stop | Left out. Labels are in place; a pass on a phone is in "What I'd do next" |
 | ➖ | Haptics on hold-to-start and approve (on phones that support it) | Left out: iOS Safari has no vibration API for web pages |
 
-## 15 · Ready for the interview
+## 15 · Ready for the presentation
 
 | | Criterion | Status |
 |---|---|---|

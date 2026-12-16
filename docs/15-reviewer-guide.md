@@ -56,6 +56,6 @@ They read for craft, consistency and states, and they look for holes.
 
 ## On how it was made
 
-Made with Claude Code in two days. The research questions, the decisions, the review of every screen and the calls on what to cut were mine. Claude wrote most of the code and the drafts, and checked them against the brief, the sources and the design system. *How it works* on the first screen opens nothing on purpose: fewer screens, each one finished.
+Made with Claude Code in about two and a half days. The research questions, the decisions, the review of every screen and the calls on what to cut were mine. Claude wrote most of the code and the drafts, and checked them against the brief, the sources and the design system. *How it works* on the first screen opens nothing on purpose: fewer screens, each one finished.
 
 **With a week and two developers it ships** ([14](14-talk-track.md#with-a-week-and-two-developers)).

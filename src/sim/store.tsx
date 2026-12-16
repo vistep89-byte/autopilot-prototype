@@ -5,10 +5,10 @@ import { initialState } from "./presets";
 import { reducer } from "./reducer";
 import type { Action, AppState, PresetName } from "./types";
 
-const KEY = "tm-autopilot:v2";
+const KEY = "ap-autopilot:v2";
 /** A link with ?scenario=… runs that scenario in this tab only (sessionStorage), so the review board
  *  can show "empty", "one" and "several" side by side without them overwriting each other. */
-const SCENARIO_KEY = "tm-autopilot:scenario";
+const SCENARIO_KEY = "ap-autopilot:scenario";
 const SCENARIOS: PresetName[] = ["fresh", "one", "calm", "several", "stuck", "rejected", "margin", "closed", "partial", "offline", "away", "halted", "update", "quick", "unverified"];
 
 type Root = { app: AppState; ready: boolean };
@@ -27,12 +27,12 @@ const AppContext = createContext<Ctx | null>(null);
 function slot(): { store: Storage; key: string } {
   const asked = new URLSearchParams(location.search).get("scenario") as PresetName | null;
   if (asked && SCENARIOS.includes(asked)) {
-    window.name = `tm-scn-${asked}-${Math.random().toString(36).slice(2, 8)}`;
+    window.name = `ap-scn-${asked}-${Math.random().toString(36).slice(2, 8)}`;
     const key = `${SCENARIO_KEY}:${window.name}`;
     sessionStorage.setItem(key, JSON.stringify(initialState(asked, new Date().toISOString())));
     return { store: sessionStorage, key };
   }
-  if (window.name.startsWith("tm-scn-")) {
+  if (window.name.startsWith("ap-scn-")) {
     const key = `${SCENARIO_KEY}:${window.name}`;
     if (sessionStorage.getItem(key)) return { store: sessionStorage, key };
   }

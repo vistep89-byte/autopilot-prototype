@@ -205,7 +205,7 @@ export function AutopilotPage({
         <Text as="span" variant="headline" tone="strong" weight="medium">{name}</Text>
       </div>
       <header className="px-5 pt-3">
-        {/* When the status runs long ("Paused by Tickmill"), the mode moves to its own line instead of breaking in two. */}
+        {/* When the status runs long ("Paused by the broker"), the mode moves to its own line instead of breaking in two. */}
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
           <StatusPill status={a.status} mode={m.mode} />
           <Text as="span" variant="caption" tone="muted" className="whitespace-nowrap">{AUTONOMY_LABEL[m.autonomy]}</Text>
