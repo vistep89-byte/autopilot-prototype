@@ -43,9 +43,11 @@ export async function POST(request: NextRequest) {
   const next = local(String(form.get("next") ?? "/"));
   const password = process.env.PROTOTYPE_PASSWORD;
   if (!password) return NextResponse.redirect(new URL(next, request.url), 303);
-  if (String(form.get("password") ?? "").trim() !== password) return html(page(next, true), 401);
+  // Compare signatures, not the words, so the time it takes says nothing about the password.
+  const token = await passToken(password);
+  if ((await passToken(String(form.get("password") ?? "").trim())) !== token) return html(page(next, true), 401);
   const target = new URL(next, request.url);
   const res = NextResponse.redirect(target.origin === request.nextUrl.origin ? target : new URL("/", request.url), 303);
-  res.cookies.set(PASS_COOKIE, await passToken(password), { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 });
+  res.cookies.set(PASS_COOKIE, token, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 });
   return res;
 }
