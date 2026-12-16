@@ -77,7 +77,8 @@ export function TradingHome() {
       </section>
 
       {state.autopilots.length > 0 && (
-        <Panel as={Link} href="/autopilot" tone="raised" pad="none" interactive className="mx-4 mt-6 flex items-center gap-3 px-4 py-3">
+        <div className="mt-6 px-4">
+        <Panel as={Link} href="/autopilot" tone="raised" pad="none" interactive className="flex items-center gap-3 px-4 py-3">
           <div className="flex -space-x-2">
             {state.autopilots.slice(0, 3).map((a) => (
               <AutopilotAvatar key={a.id} avatar={a.identity.avatar} size={30} ring />
@@ -93,6 +94,7 @@ export function TradingHome() {
           </span>
           <IconChevronRight size={18} className="text-ink-muted" />
         </Panel>
+        </div>
       )}
 
       <div className="mt-6 px-5">

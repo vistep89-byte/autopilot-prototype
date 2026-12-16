@@ -107,7 +107,17 @@ export function ControlCenter({ focusId }: { focusId?: string }) {
           </div>
         )}
 
-        {a ? <Permissions a={a} now={now} /> : <Text variant="body" tone="muted">No Autopilots to control yet.</Text>}
+        {a ? (
+          <Permissions a={a} now={now} />
+        ) : (
+          <Text variant="body" tone="muted">
+            {state.autopilots.length === 0
+              ? "No Autopilots to control yet."
+              : state.autopilots.length === 1
+                ? `${state.autopilots[0].identity.name} is stopped, so there is nothing left to control.`
+                : "Every Autopilot is stopped, so there is nothing left to control."}
+          </Text>
+        )}
 
         <RiskNote />
       </div>

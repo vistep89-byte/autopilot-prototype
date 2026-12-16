@@ -238,7 +238,7 @@ export const copy = {
 
   demo: {
     title: "Demo controller",
-    lead: "Jump to any moment of the story. It also opens when you press and hold your name on Trading.",
+    lead: "Jump to any moment of the story. This list opens each time you tap My Profile, and when you press and hold your name on Trading.",
     // The way in for reviewers who don't know the long-press: a row on My Profile.
     profileGroup: "This prototype",
     profileRow: "Jump to any moment",

@@ -30,6 +30,31 @@ export function useContentBelow<T extends HTMLElement>(outer?: Ref<T>): [(el: T 
   return [ref, below];
 }
 
+/**
+ * Whether a sticky bar has reached the top of its scroller and is now pinned there.
+ * Only then does it need its own ground: white over the status bar above it, and the hairline under it
+ * that iOS draws under a pinned bar, so the rows passing beneath don't run into it.
+ */
+export function useStuck<T extends HTMLElement>(): [(el: T | null) => void, boolean] {
+  const [stuck, setStuck] = useState(false);
+  const [el, setEl] = useState<T | null>(null);
+  useEffect(() => {
+    if (!el) return;
+    let scroller: HTMLElement | null = el.parentElement;
+    while (scroller && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+    if (!scroller) return;
+    const box = scroller;
+    const check = () => {
+      const pad = parseFloat(getComputedStyle(el).top) || 0;
+      setStuck(box.scrollTop > 0 && el.getBoundingClientRect().top - box.getBoundingClientRect().top <= pad + 0.5);
+    };
+    check();
+    box.addEventListener("scroll", check, { passive: true });
+    return () => box.removeEventListener("scroll", check);
+  }, [el]);
+  return [setEl, stuck];
+}
+
 /** Hands the node on to the caller's own ref, whichever kind it is. */
 function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
   if (typeof ref === "function") ref(node);

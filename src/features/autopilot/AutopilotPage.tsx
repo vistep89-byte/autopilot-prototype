@@ -28,6 +28,7 @@ import { formatPrice } from "@/domain/pricing";
 import { Meter } from "@/ui/molecules/Meter";
 import { Sheet, SheetActions } from "@/ui/organisms/Sheet";
 import { FeedRow } from "./FeedRow";
+import { useStuck } from "@/ui/templates/edges";
 import { PracticeCard } from "./PracticeCard";
 import { AwayCard } from "./AwayCard";
 import { GoLiveSheet } from "./GoLiveSheet";
@@ -92,6 +93,7 @@ export function AutopilotPage({
   const [period, setPeriod] = useState<Period>("all");
   const [scrub, setScrub] = useState<PnlPoint | null>(null);
   const [sheet, setSheet] = useState<SheetName | null>(() => (SHEETS.includes(openSheet as SheetName) ? (openSheet as SheetName) : null));
+  const [tabsBar, tabsStuck] = useStuck<HTMLDivElement>();
   const [why, setWhy] = useState<{ why: WhyCard; trade?: Trade } | null>(() => {
     const t = a.trades.find((x) => x.id === linked);
     return t ? { why: t.why, trade: t } : null;
@@ -199,12 +201,13 @@ export function AutopilotPage({
       />
       <div className="-mt-12 flex h-12 items-center justify-center gap-2 pointer-events-none">
         <AutopilotAvatar avatar={a.identity.avatar} size={28} />
-        <Text as="span" variant="headline" tone="strong">{name}</Text>
+        <Text as="span" variant="headline" tone="strong" weight="medium">{name}</Text>
       </div>
       <header className="px-5 pt-3">
-        <div className="flex items-center justify-between">
+        {/* When the status runs long ("Paused by Tickmill"), the mode moves to its own line instead of breaking in two. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
           <StatusPill status={a.status} mode={m.mode} />
-          <Text as="span" variant="caption" tone="muted">{AUTONOMY_LABEL[m.autonomy]}</Text>
+          <Text as="span" variant="caption" tone="muted" className="whitespace-nowrap">{AUTONOMY_LABEL[m.autonomy]}</Text>
         </div>
         <ResultHeader className="mt-4" label="Result after fees" value={big} percent={pct} sub={sub} />
       </header>
@@ -220,7 +223,13 @@ export function AutopilotPage({
         onWhy={(w) => setWhy({ why: w })}
         className="mt-5 px-5"
       />
-      <div className="sticky top-0 z-10 mt-6 bg-surface px-5 py-2">{tabs}</div>
+      {/* Pinned under the status bar, not behind it; once pinned it takes the white above it and a hairline below. */}
+      <div
+        ref={tabsBar}
+        className={`sticky top-[var(--safe-top)] z-10 mt-6 bg-surface px-5 py-2 ${tabsStuck ? "shadow-[0_1px_0_var(--ap-hairline)] before:absolute before:inset-x-0 before:bottom-full before:h-[var(--safe-top)] before:bg-surface before:content-['']" : ""}`}
+      >
+        {tabs}
+      </div>
       {body}
       {!stopped && (
         <div className="sticky bottom-0 z-10 grid grid-cols-2 gap-2.5 border-t border-hairline bg-surface/95 px-5 pb-[calc(12px+var(--safe-bottom,0px))] pt-3 backdrop-blur">
