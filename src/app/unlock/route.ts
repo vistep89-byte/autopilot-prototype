@@ -31,8 +31,8 @@ ${wrong ? '<p class="err" role="alert">That password doesn’t match. Check the 
 const html = (body: string, status = 200) =>
   new NextResponse(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 
-/** Only a path on this site, never another address. */
-const local = (next: string | null) => (next && next.startsWith("/") && !next.startsWith("//") ? next : "/");
+/** Only a path on this site, never another address ("//x" and "/\\x" are other sites to a browser). */
+const local = (next: string | null) => (next && /^\/(?![\\/])/.test(next) ? next : "/");
 
 export function GET(request: NextRequest) {
   return html(page(local(request.nextUrl.searchParams.get("next")), false));
@@ -44,7 +44,8 @@ export async function POST(request: NextRequest) {
   const password = process.env.PROTOTYPE_PASSWORD;
   if (!password) return NextResponse.redirect(new URL(next, request.url), 303);
   if (String(form.get("password") ?? "").trim() !== password) return html(page(next, true), 401);
-  const res = NextResponse.redirect(new URL(next, request.url), 303);
+  const target = new URL(next, request.url);
+  const res = NextResponse.redirect(target.origin === request.nextUrl.origin ? target : new URL("/", request.url), 303);
   res.cookies.set(PASS_COOKIE, await passToken(password), { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 365 });
   return res;
 }
