@@ -45,7 +45,7 @@ export function NavBar({
           </button>
         )}
         {left && !back && !onBack && !close && <div className="absolute left-2 flex items-center">{left}</div>}
-        <Text as="h1" variant="headline" tone="strong" weight="regular" className="truncate">{title}</Text>
+        <Text as="h1" variant="headline" tone="strong" weight="medium" className="truncate">{title}</Text>
         {right && <div className="absolute right-2 flex items-center">{right}</div>}
       </header>
     </>
